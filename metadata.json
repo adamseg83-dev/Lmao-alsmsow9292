@@ -1,0 +1,6 @@
+{
+  "name": "UZDoom Android Studio",
+  "description": "UZDoom GitHub source inspector, Android NDK/SDL2/JNI touchscreen implementation, custom mobile combat & renderer features, WAD/PK3 parser, and GitHub Actions APK builder.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

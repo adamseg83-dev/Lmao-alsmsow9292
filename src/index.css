@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --ui-text-color: #f4f4f5;
+    --ui-accent-color: #ffffff;
+    --ui-accent-rgb: 255, 255, 255;
+    --ui-secondary-color: #d4d4d8;
+    --ui-secondary-rgb: 212, 212, 216;
+    --ui-text-glow: 0;
+    --ui-text-shadow: 1;
+    --ui-neon-strong: 0;
+    --ui-panel-bg: rgba(9, 9, 11, 0.78);
+    --ui-hud-bg: rgba(9, 9, 11, 0.78);
+    --ui-border-opacity: 0.24;
+    --ui-panel-radius: 12px;
+    --ui-hud-scale: 1;
+    --ui-pulse-duration: 0s;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #09090b;
+    color: var(--ui-text-color);
+    font-family: var(--font-sans);
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp Black & White ELEGANT typography (zero blur for locked 60FPS on 4GB phones) */
+.neon-ui {
+  color: var(--ui-text-color);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.9);
+}
+
+.neon-cyan {
+  color: #ffffff;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.92);
+}
+
+.neon-pink {
+  color: #e4e4e7;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.92);
+}
+
+.neon-amber {
+  color: #f4f4f5;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.92);
+}
+
+.neon-green {
+  color: #fafafa;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.92);
+}
+
+.neon-live {
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.96);
+}
+
+/* Monochrome Obsidian & Hairline Alabaster Surfaces */
+.ui-panel-surface {
+  background-color: var(--ui-panel-bg);
+  border-color: rgba(255, 255, 255, var(--ui-border-opacity));
+  border-radius: var(--ui-panel-radius);
+}
+
+.ui-header-surface {
+  background-color: var(--ui-panel-bg);
+  border-bottom-color: rgba(255, 255, 255, calc(var(--ui-border-opacity) * 0.75));
+}
+
+.ui-hud-surface {
+  background-color: var(--ui-hud-bg);
+  border-color: rgba(255, 255, 255, var(--ui-border-opacity));
+}
+
+.neon-frame-anim {
+  position: relative;
+}
+
+.neon-frame-anim::after {
+  display: none;
+}
+
+.neon-laser-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.neon-laser-bar::after {
+  display: none;
+}
+
+@keyframes fpsBarSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.fps-bar-fill {
+  position: relative;
+  overflow: hidden;
+  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+  will-change: width;
+}
+
+.fps-bar-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(9, 9, 11, 0.35), transparent);
+  animation: fpsBarSweep 2.4s linear infinite;
+  will-change: transform;
+}
+
+/* Isolate each cached dock tab panel in layout/paint/style */
+.dock-tab-panel {
+  contain: layout style paint;
+}
+
+/* Custom ultra-slim monochrome range sliders optimized for mobile thumb drag */
+input[type='range'].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  outline: none;
+  touch-action: pan-y;
+}
+
+input[type='range'].studio-slider:disabled {
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+input[type='range'].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid #09090b;
+  cursor: pointer;
+}
+
+input[type='range'].studio-slider.rose {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+input[type='range'].studio-slider.rose::-webkit-slider-thumb {
+  background: #e4e4e7;
+}
+
+/* Subtle custom scrollbars inside drawers */
+.studio-scroll::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+}
+
+/* Smooth horizontal bar scrolling without visible scrollbar */
+.studio-hscroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.studio-hscroll::-webkit-scrollbar {
+  display: none;
+}
